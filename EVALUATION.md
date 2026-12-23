@@ -2,7 +2,7 @@
 
 ### A seeded-error study comparing a persona panel against repeated reviews from one persona, on the same model and the same budget
 
-Status: protocol, pre-registered in this repository before any study run · Version 1.0 · 5 November 2026
+Status: protocol, pre-registered in this repository before any study run · Version 1.1 · 23 December 2026 (v1.0: 5 November 2026. The v1.1 amendment, made before any run, replaces human scorers with blinded scorer agents plus an adjudicator agent so the evaluation stays multi-agent, and adds Arm D to test model diversity. The primary comparisons are unchanged)
 Author: Raphael Malikian · ORCID 0009-0008-4326-4205
 
 ---
@@ -41,6 +41,7 @@ The challenge was put to the author in a public comment on the launch post on 5 
 | A. Persona panel | 6 | The panel the Persona Selector assigns for that paper, per `PERSONA_SELECTION.md` |
 | B. Repeated single persona (generic) | 6 | One generic "experienced peer reviewer" prompt, repeated in 6 independent sessions |
 | C. Repeated single persona (strongest specialist) | 6 | The single bucket best matched to each paper's main method, repeated 6 times. Included so a panel win cannot rest on Arm B being weak by construction |
+| D. Mixed-model persona panel (v1.1 amendment, secondary) | 6 | The Arm A persona panel, with reviewers split across at least two model families at the same total budget. Tests whether model diversity adds detection beyond persona diversity on one model |
 
 ### Budget matching
 - Total token budget per paper is fixed in advance and identical across arms: the panel's measured spend on the first paper sets the cap, stated in the study log before Arm B and C runs begin.
@@ -72,8 +73,8 @@ Taxonomy (at least one per paper from each of the first six, the rest rotating):
 Severity is assigned at seeding time (Blocker, Major, Minor, per `PROTOCOL.md` Section 3) by the seeder, before reviews, and is part of the ground truth.
 
 ### Scoring
-- Two human scorers, blind to arm, match every review comment against the ground-truth catalogue. A seeded error counts as detected if a comment identifies the problem and its location, at any severity. Severity grading is scored separately.
-- Disagreements between scorers are settled by reading the comment and the paper, and logged. Inter-scorer agreement is reported.
+- Two independent scorer agents, blind to arm and to each other, match every review comment against the ground-truth catalogue. A seeded error counts as detected if a comment identifies the problem and its location, at any severity. Severity grading is scored separately.
+- Disagreements between scorer agents are settled by a third adjudicator agent reading the comment and the paper, and logged. Inter-scorer agreement is reported.
 - Comments that flag no seeded error and no genuine problem in the paper count as false positives. Scorers also record genuine unseeded problems a review found, because a system that only finds what was planted is not the goal.
 
 ## 4. Outcomes
@@ -98,7 +99,7 @@ Severity is assigned at seeding time (Blocker, Major, Minor, per `PROTOCOL.md` S
 
 - **Same-model correlation.** All personas run on one model, so shared blind spots may reflect the model's limits rather than the personas'. That is the point of H2: the study measures how much persona variation reduces shared misses *within* one model, and says nothing about cross-model panels. A follow-up with mixed models is out of scope here and will not be smuggled into the conclusions.
 - **Seeded errors are cleaner than real errors.** Real flaws are ambiguous in a way planted ones are not. Detection rates here are an upper bound on real-world performance, and the report will say so.
-- **The author's own papers are in the set.** Scorers are blind to arm, seeders do not review, and synthetic and external papers are included so the set is not all home ground.
+- **The author's own papers are in the set.** Scorer agents are blind to arm, seeders do not review, and synthetic and external papers are included so the set is not all home ground.
 - **Persona prompts could win by length, not content.** The matched token cap and shared report template exist to block that route.
 
 ## 7. Reporting and openness

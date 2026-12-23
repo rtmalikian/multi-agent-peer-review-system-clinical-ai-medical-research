@@ -23,6 +23,7 @@ Variants: clinical epidemiologist, trial methodologist, observational study spec
 ### Bucket C. Biostatistician and data scientist
 Reads for: model choice, denominators, intervals, heterogeneity, multiplicity, missing data, sensitivity analyses, code and reproducibility of every number. Cares about the analysis, not the story.
 Variants: medical statistician, meta-analysis statistician, machine learning evaluation specialist, health data scientist.
+A Bucket C panel reviewer does not replace the Gate 6 dedicated statistical review (PROTOCOL.md Rule 11): the panel statistician comments alongside the panel, while Gate 6 is a separate post-revision sign-off by a reviewer who was neither the analyst nor a panel reviewer.
 
 ### Bucket D. Technology and informatics specialist
 Matched to the paper's technology: ML engineer for a model paper, software engineer for an open-source paper, interoperability specialist for a FHIR or EHR paper, imaging informatics specialist for a radiology paper. Reads for: is the technology described accurately, are versions, data flows and failure modes real, would this work outside the demo.
@@ -52,6 +53,9 @@ The sceptic is not a contrarian for sport. Every objection must cite the paper o
 Reads for: what the field already knows, which prior papers the draft missed or misread, whether the claimed gap is real, and whether the paper's framing of its predecessors is fair. Often combined with Bucket A or B on smaller panels, and kept separate on synthesis and commentary papers, where literature position is the main risk.
 
 ---
+
+### Model assignment and calibration (v2.0)
+Persona diversity on one model is not model diversity. The selector assigns a model and version to every reviewer and records both on the panel sheet. Where more than one model family is available, at least the sceptic (Bucket I) and the Gate 6 statistical reviewer run on a different model family from the majority of the panel. Where only one model family is available, the panel sheet records that limit. Each persona, prompt and model combination also carries its seeded-error calibration status (PROTOCOL.md Rule 15, `EVALUATION.md`): recall, false-positive rate and shared blind spots by domain, or an explicit uncalibrated label.
 
 ## 2. Panel matrix by article type
 

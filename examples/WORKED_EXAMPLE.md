@@ -1,5 +1,7 @@
 # Worked example: one paper through every gate
 
+Historical v1.0 record (November 2026). Gate numbering is the original Gates 0 to 6; in v2.0 the final integrity gate is Gate 9, with statistical, clean-room and integrity/currency gates added before it. See CHANGELOG.md.
+
 A shortened, realistic run. The paper is a meta-analysis of clinically significant errors in LLM-generated clinical summaries, the third review in a Cochrane-level series. Numbers in this example are the paper's real headline results, included so the review points read concretely.
 
 ## Gate 0. Triage

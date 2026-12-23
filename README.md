@@ -2,6 +2,8 @@
 
 ### Persona-based AI peer reviewers. Looped editorial gates. No paper reaches a preprint server until it has survived review.
 
+**Version 2.0 (23 December 2026)** is a multi-agent-only expansion. Every gate is performed by agents: no gate is a human reviewer gate, and the human author remains accountable for the final text. New in v2.0: a dedicated statistical review gate, model diversity with conclusion blinding, a clean-room reproducibility rebuild, a research-integrity and literature-currency review, reviewer calibration against seeded errors, and post-publication surveillance. The sequenced statistical review and multi-model elements were influenced by the NEJM AI human+AI review process (Manrai et al., NEJM AI 2025;2(12):AIe2501175, doi:10.1056/AIe2501175), adapted here into a pre-submission multi-agent system. See `CHANGELOG.md` and PROTOCOL.md Section 7.
+
 [![Licence: Attribution, Non-Commercial](https://img.shields.io/badge/Licence-Attribution--NonCommercial-orange)](LICENSE.md)
 [![Process: Looped gates, not a single pass](https://img.shields.io/badge/Process-Looped%20gates-brightgreen)](#the-looped-gates)
 [![Companion: Cochrane-level review process](https://img.shields.io/badge/Companion-Cochrane--level%20review%20process-blue)](https://github.com/rtmalikian/multi-agent-cochrane-level-review-process)
@@ -64,7 +66,11 @@ A paper cannot be submitted until it clears every gate, in order. A failed gate 
 | 3 | Editorial synthesis | A handling-editor agent merges the reviews, preserves disagreements, issues a decision: Accept, Minor revision, Major revision, or Reject and resubmit | Decision is Major revision or worse: loop to Gate 4 |
 | 4 | Revision | Author agent (or human author) answers every comment in a response matrix, changes the manuscript, the tables or the analysis, and logs every change | A comment answered with words alone, where the text did not change, counts as unanswered |
 | 5 | Re-review | The original reviewers who raised Major comments re-check only their own points against the revised draft | Any Major still open loops back to Gate 4 |
-| 6 | Final integrity gate | Citations verified against sources, every number traced to the dataset snapshot, figures inspected page by page, declarations, conflicts and AI-assistance note checked, peer review statement worded honestly | Any failed check loops back to Gate 4, however late it is found |
+| 6 | Dedicated statistical review | A fresh statistical reviewer, neither the analyst nor a panel reviewer, re-runs the analysis where materials allow and judges model choice, denominators, multiplicity, missing data and protocol deviations | Any statistical Blocker or Major loops back to Gate 4; no quantitative claim means a signed not-applicable note |
+| 7 | Clean-room reproducibility rebuild | A fresh agent rebuilds headline tables and figures from the snapshot and code in a clean environment, without the author's outputs, and compares values | A headline result that cannot be rebuilt is a Blocker |
+| 8 | Research-integrity and literature-currency review | Retractions, duplicate or salami overlap, text and figure overlap, registration and ethics verification, refreshed literature search, citation stance on headline claims | A retracted source carrying a headline claim, or a competing paper that removes the gap, is a Blocker |
+| 9 | Final integrity gate | Citations verified against sources, every number traced to the dataset snapshot, figures inspected page by page, declarations, conflicts and AI-assistance note checked, peer review statement worded honestly | Any failed check loops back to Gate 4, however late it is found |
+| 10 | Post-publication surveillance | Scheduled agent checks for retractions, contradicting evidence, reader comments and record integrity after publication | A material finding returns the paper to Gate 4 as a dated amendment, never a silent edit |
 
 **Loop rule:** Gates 3 to 5 repeat until no Blocker and no Major remains open. If a paper reaches a third loop with a Major still unresolved, the system stops and escalates to the human author with the unresolved point stated plainly. It never passes a paper silently, and it never averages a Blocker away because the other reviewers were happy.
 
@@ -93,12 +99,12 @@ The protocol's review checklist, applied in full by the panel between them, cove
 2. Run [`prompts/00_orchestrator.md`](prompts/00_orchestrator.md) on a finished draft. It walks the gates in order and refuses to skip one.
 3. Let [`prompts/01_persona_selector.md`](prompts/01_persona_selector.md) build the panel for that paper.
 4. Give each reviewer [`prompts/02_independent_reviewer.md`](prompts/02_independent_reviewer.md) with their persona card filled in.
-5. Synthesise with [`prompts/03_handling_editor.md`](prompts/03_handling_editor.md), revise, re-review with [`prompts/04_rereview.md`](prompts/04_rereview.md), and close with [`prompts/05_integrity_gate.md`](prompts/05_integrity_gate.md).
+5. Synthesise with [`prompts/03_handling_editor.md`](prompts/03_handling_editor.md), revise, re-review with [`prompts/04_rereview.md`](prompts/04_rereview.md), clear the dedicated statistical review with [`prompts/06_statistical_reviewer.md`](prompts/06_statistical_reviewer.md), the clean-room rebuild with [`prompts/07_clean_room_rebuild.md`](prompts/07_clean_room_rebuild.md) and the integrity and currency review with [`prompts/08_integrity_currency.md`](prompts/08_integrity_currency.md), close with [`prompts/05_integrity_gate.md`](prompts/05_integrity_gate.md), and schedule post-publication surveillance with [`prompts/09_postpublication_surveillance.md`](prompts/09_postpublication_surveillance.md).
 6. Keep the paperwork: blank forms are in [`templates/`](templates/), and a filled-in worked example is in [`examples/WORKED_EXAMPLE.md`](examples/WORKED_EXAMPLE.md).
 
 ## How this is used in practice
 
-In the weekly research publication series this system was built for, the gates sit **between the finished draft and every external step**. No Zenodo deposit, no journal submission, no arXiv posting and no conference abstract leaves until the Gate 6 sign-off is logged in the paper's own folder, alongside the reviews, the response matrix and the panel assignment sheet. The peer review record for each paper is kept with the paper, and the manuscript's declarations carry a short, honest statement that the draft received multi-agent pre-submission peer review under this protocol, with the human author accountable for the final text.
+In the weekly research publication series this system was built for, the gates sit **between the finished draft and every external step**. No Zenodo deposit, no journal submission, no arXiv posting and no conference abstract leaves until the Gate 9 sign-off is logged in the paper's own folder, alongside the reviews, the response matrix and the panel assignment sheet. The peer review record for each paper is kept with the paper, and the manuscript's declarations carry a short, honest statement that the draft received multi-agent pre-submission peer review under this protocol, with the human author accountable for the final text.
 
 ## Is persona diversity actually better? The test
 
@@ -108,10 +114,11 @@ Honest answer: not yet tested. The claim that varied personas beat repeated revi
 
 ```
 README.md                    This file
-PROTOCOL.md                  The full multi-agent peer review protocol, gates 0 to 6
+PROTOCOL.md                  The full multi-agent peer review protocol, gates 0 to 9 plus post-publication Gate 10
+CHANGELOG.md                 Version history, including the v2.0 multi-agent expansion and its NEJM AI influence
 EVALUATION.md                Seeded-error study protocol: persona panel vs repeated single persona, matched model and budget
 PERSONA_SELECTION.md         Experience buckets, persona cards, per-article panel matrix
-prompts/                     Orchestrator, selector, reviewer, editor, re-review, integrity prompts
+prompts/                     Orchestrator, selector, reviewer, editor, re-review, integrity, statistical, rebuild, currency and surveillance prompts
 templates/                   Reviewer report, editorial decision, response matrix, gate log, panel sheet
 examples/WORKED_EXAMPLE.md   One paper taken through every gate, with its panel and its loops
 docs/                        GitHub Pages landing page
@@ -135,7 +142,7 @@ Malikian R. Multi-Agent Peer Review System for Clinical AI, Medical Research and
 
 Raphael Malikian · rtmalikian@gmail.com · [GitHub](https://github.com/rtmalikian) · [LinkedIn](https://www.linkedin.com/in/raphael-t-malikian-mbbs-bsc-hons-71075436a/) · [X](https://x.com/rtmalikian)
 
-Open to collaboration on clinical AI research, evidence synthesis and research publishing infrastructure. Open an issue to discuss a paper type the panel matrix does not cover yet, or a reporting checklist that should be added to Gate 6.
+Open to collaboration on clinical AI research, evidence synthesis and research publishing infrastructure. Open an issue to discuss a paper type the panel matrix does not cover yet, or a reporting checklist that should be added to Gate 9.
 
 ## Keywords
 

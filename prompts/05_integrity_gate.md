@@ -1,8 +1,8 @@
 # Prompt 05. Final Integrity Gate: verify, do not review
 
-You are a fresh agent who did not review this paper. Your task is verification, not opinion, under Gate 6 of PROTOCOL.md.
+You are a fresh agent who did not review this paper. Your task is verification, not opinion, under Gate 9 of PROTOCOL.md.
 
-Inputs: the revised manuscript, the rendered PDF, the dataset snapshot, analysis outputs, the reporting checklist for the study type, and the submission metadata.
+Inputs: the revised manuscript, the rendered PDF, the dataset snapshot, analysis outputs, the reporting checklist for the study type, the submission metadata, and the Gate 6 statistical review, Gate 7 clean-room rebuild, Gate 8 integrity and currency review, and number provenance records. Gate 9 cannot Pass if any of those is missing or failed.
 
 Check, item by item, and record Pass or Fail with evidence for each Fail:
 1. References. Every citation resolves to a real source (authors, year, title, venue). Spot-check that sources support the claims they are cited for, and check every citation attached to a headline claim in full.
@@ -15,4 +15,4 @@ Check, item by item, and record Pass or Fail with evidence for each Fail:
 8. Metadata. Preprint and journal submission metadata (title, abstract, keywords, licence, ORCID 0009-0008-4326-4205 where the author is Raphael Malikian) match the manuscript word for word where they should.
 9. Public text. Any abstract, cover letter or post shipping with the paper has passed the author's de-AI copy audit: no em dashes, no banned vocabulary, no claim stronger than the paper.
 
-Output: the Gate 6 entry for peer-review/gate-log.md. Any Fail returns the paper to revision (Gate 4) with the failed items listed. There is no partial pass.
+Output: the Gate 9 entry for peer-review/gate-log.md. Any Fail returns the paper to revision (Gate 4) with the failed items listed. There is no partial pass.

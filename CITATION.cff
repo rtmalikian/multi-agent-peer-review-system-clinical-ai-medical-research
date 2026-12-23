@@ -6,8 +6,8 @@ authors:
     orcid: https://orcid.org/0009-0008-4326-4205
     email: rtmalikian@gmail.com
 title: "Multi-Agent Peer Review System for Clinical AI, Medical Research and Health Technology Papers: persona-based AI reviewers and looped editorial gates before preprint submission"
-version: 1.0.0
-date-released: 2026-11-05
+version: 2.0.0
+date-released: 2026-12-23
 url: https://github.com/rtmalikian/multi-agent-peer-review-system-clinical-ai-medical-research
 license: LicenseRef-Malikian-Attribution-NonCommercial-1.0
 keywords:
